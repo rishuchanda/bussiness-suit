@@ -1,0 +1,54 @@
+{
+  "name": "d3-business-suit",
+  "version": "1.0.0",
+  "description": "Invoice and media management for D3 Production.",
+  "main": "src/server/index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "npm run dev:server & npm run dev:client",
+    "dev:server": "node --watch src/server/index.js",
+    "dev:client": "vite",
+    "build": "vite build",
+    "start": "node src/server/index.js",
+    "migrate": "npx prisma migrate dev --name init",
+    "seed": "node scripts/seed.js",
+    "test": "jest"
+  },
+  "keywords": [
+    "invoice",
+    "media",
+    "photography",
+    "react",
+    "nodejs"
+  ],
+  "author": "D3 Production",
+  "license": "ISC",
+  "dependencies": {
+    "@prisma/client": "^5.10.2",
+    "aws-sdk": "^2.1560.0",
+    "bcrypt": "^5.1.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^1.4.5-lts.1",
+    "nodemailer": "^6.9.10",
+    "puppeteer": "^22.1.0",
+    "qrcode": "^1.5.3",
+    "sharp": "^0.33.2",
+    "shortid": "^2.2.16",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.2.1",
+    "autoprefixer": "^10.4.17",
+    "jest": "^29.7.0",
+    "postcss": "^8.4.35",
+    "prisma": "^5.10.2",
+    "tailwindcss": "^3.4.1",
+    "vite": "^5.1.4"
+  },
+  "prisma": {
+    "seed": "node scripts/seed.js"
+  }
+}

@@ -1,0 +1,120 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String
+  name      String?
+  role      String   @default("admin")
+  createdAt DateTime @default(now())
+}
+
+model Client {
+  id           Int           @id @default(autoincrement())
+  name         String
+  email        String?       @unique
+  phone        String?
+  address      String?
+  createdAt    DateTime      @default(now())
+  projects     Project[]
+  previewLinks PreviewLink[]
+}
+
+model Project {
+  id          Int       @id @default(autoincrement())
+  clientId    Int
+  client      Client    @relation(fields: [clientId], references: [id])
+  name        String
+  description String?
+  createdAt   DateTime  @default(now())
+  media       Media[]
+  invoices    Invoice[]
+}
+
+model Invoice {
+  id             Int           @id @default(autoincrement())
+  invoiceNumber  String        @unique
+  projectId      Int?
+  project        Project?      @relation(fields: [projectId], references: [id])
+  clientName     String
+  clientContact  String
+  issueDate      DateTime
+  dueDate        DateTime?
+  subtotal       Float
+  discount       Float         @default(0)
+  tax            Float         @default(0)
+  total          Float
+  amountReceived Float         @default(0)
+  status         String        @default("draft") // e.g., draft, sent, paid, overdue
+  items          InvoiceItem[]
+  payments       PaymentRecord[]
+  terms          String?
+  createdAt      DateTime      @default(now())
+}
+
+model InvoiceItem {
+  id          Int     @id @default(autoincrement())
+  invoiceId   Int
+  invoice     Invoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  serviceName String
+  description String
+  unit        String  @default("item")
+  quantity    Float
+  rate        Float
+  amount      Float
+}
+
+model Media {
+  id           Int      @id @default(autoincrement())
+  projectId    Int
+  project      Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  filename     String
+  originalName String
+  mime         String
+  url          String
+  storagePath  String
+  thumbnailUrl String?
+  size         Int // in bytes
+  uploadedBy   Int?
+  createdAt    DateTime @default(now())
+}
+
+model PreviewLink {
+  id              Int               @id @default(autoincrement())
+  projectId       Int
+  project         Project           @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  token           String            @unique
+  expiresAt       DateTime
+  allowDownload   Boolean           @default(false)
+  createdAt       DateTime          @default(now())
+  clientSelections ClientSelection[]
+}
+
+model ClientSelection {
+  id            Int         @id @default(autoincrement())
+  previewLinkId Int
+  previewLink   PreviewLink @relation(fields: [previewLinkId], references: [id], onDelete: Cascade)
+  mediaId       Int
+  media         Media       @relation(fields: [mediaId], references: [id])
+  selectedBy    String // Could be a client identifier
+  createdAt     DateTime    @default(now())
+
+  @@unique([previewLinkId, mediaId])
+}
+
+model PaymentRecord {
+  id        Int      @id @default(autoincrement())
+  invoiceId Int
+  invoice   Invoice  @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  amount    Float
+  method    String // e.g., "Cash", "Bank Transfer", "UPI"
+  note      String?
+  date      DateTime @default(now())
+}

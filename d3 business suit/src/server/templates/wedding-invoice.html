@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Invoice</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: sans-serif; }
+        .invoice-box { max-width: 800px; margin: auto; padding: 30px; border: 1px solid #eee; box-shadow: 0 0 10px rgba(0, 0, 0, .15); font-size: 16px; line-height: 24px; color: #555; }
+        .wedding-theme { background-color: #FFF8F8; border-left: 5px solid #8B0000; }
+        .wedding-text { color: #8B0000; }
+    </style>
+</head>
+<body>
+    <div class="invoice-box wedding-theme">
+        <h1 class="text-3xl font-bold wedding-text">INVOICE</h1>
+        <p><b>Invoice #:</b> {{invoiceNumber}}</p>
+        <p><b>Issue Date:</b> {{issueDate}}</p>
+        <p><b>Due Date:</b> {{dueDate}}</p>
+        <hr class="my-4">
+        <p><b>Client:</b> {{clientName}}</p>
+        <p><b>Contact:</b> {{clientContact}}</p>
+        <hr class="my-4">
+        <table class="w-full text-left">
+            <thead>
+                <tr class="wedding-text">
+                    <th>Service</th>
+                    <th>Description</th>
+                    <th>Qty</th>
+                    <th>Rate</th>
+                    <th>Amount</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{items}}
+            </tbody>
+        </table>
+        <hr class="my-4">
+        <div class="text-right">
+            <p><b>Subtotal:</b> {{subtotal}}</p>
+            <p><b>Discount:</b> {{discount}}</p>
+            <p><b>GST (18%):</b> {{tax}}</p>
+            <p class="font-bold wedding-text"><b>Total:</b> {{total}}</p>
+            <p><b>Amount Received:</b> {{amountReceived}}</p>
+            <p class="font-bold wedding-text"><b>Pending Balance:</b> {{pendingBalance}}</p>
+        </div>
+        <hr class="my-4">
+        <p class="text-xs"><b>Terms & Conditions:</b><br>{{terms}}</p>
+    </div>
+</body>
+</html>
